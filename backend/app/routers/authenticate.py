@@ -54,6 +54,7 @@ async def verify_user(login_session: str | None = Cookie(default=None), db: Asyn
         raise HTTPException(status_code=401, detail="Not logged in")
 
     return {
+        "google_id": user.google_id,
         "email": user.email,
         "display_name": user.display_name,
         "family_name": user.family_name,
