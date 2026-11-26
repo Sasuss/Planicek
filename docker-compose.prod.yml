@@ -36,9 +36,11 @@ services:
     environment:
       DOMAIN: ${DOMAIN:?chybi DOMAIN}
       ACME_EMAIL: ${ACME_EMAIL:?chybi ACME_EMAIL}
+      CARDS_DOMAIN: ${CARDS_DOMAIN:-karticky.alexanderklimes.cz}
     volumes:
       - ./Caddyfile:/etc/caddy/Caddyfile:ro
       - ./frontend/dist:/srv:ro
+      - ../learning-cards:/srv/karticky:ro
       - caddy_data:/data
       - caddy_config:/config
     depends_on:
