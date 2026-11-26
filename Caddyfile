@@ -26,7 +26,7 @@
 # Learning Cards (github.com/Sasuss/LearningCards) - static PWA, files uploaded to ~/learning-cards by its GitHub Action
 {$CARDS_DOMAIN} {
 	encode zstd gzip
-	root * /srv/karticky
+	root * /srv-karticky
 
 	# Must always be revalidated, or new versions of the app never arrive.
 	@fresh path / /index.html /sw.js /registerSW.js /manifest.webmanifest

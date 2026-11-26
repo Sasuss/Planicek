@@ -40,7 +40,7 @@ services:
     volumes:
       - ./Caddyfile:/etc/caddy/Caddyfile:ro
       - ./frontend/dist:/srv:ro
-      - ../learning-cards:/srv/karticky:ro
+      - ../learning-cards:/srv-karticky:ro
       - caddy_data:/data
       - caddy_config:/config
     depends_on:
