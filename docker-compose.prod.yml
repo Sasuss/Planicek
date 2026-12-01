@@ -36,13 +36,14 @@ services:
     environment:
       DOMAIN: ${DOMAIN:?chybi DOMAIN}
       ACME_EMAIL: ${ACME_EMAIL:?chybi ACME_EMAIL}
-      CARDS_DOMAIN: ${CARDS_DOMAIN:-karticky.alexanderklimes.cz}
     volumes:
       - ./Caddyfile:/etc/caddy/Caddyfile:ro
       - ./frontend/dist:/srv:ro
-      - ../learning-cards:/srv-karticky:ro
+      - ../sites:/etc/caddy/sites:ro
+      - ../www:/www:ro
       - caddy_data:/data
       - caddy_config:/config
+    networks: [default, web]
     depends_on:
       - api
 
@@ -50,3 +51,8 @@ volumes:
   pgdata:
   caddy_data:
   caddy_config:
+
+networks:
+  # Shared with other apps on this server, so Caddy can reach their containers.
+  web:
+    name: web
