@@ -15,6 +15,7 @@ from app.database import get_db
 from app.models import User
 from app.models import Session
 from app.models.session import SESSION_LIFETIME
+from app.deps import get_current_user
 
 import secrets
 # TODO: REJECT DELETED USERS
@@ -32,27 +33,11 @@ class GoogleLogin(BaseModel):
     credential: str
 
 
-@router.post("/verify_user", tags=["authenticate"])
-async def verify_user(login_session: str | None = Cookie(default=None), db: AsyncSession = Depends(get_db)):
+@router.post("/verify_user")
+async def verify_user(user: User = Depends(get_current_user)):
     """
-
-    :param login_session:
-    :param db:
-    :return:
+    Returns the logged-in user's profile, 401 if not logged in
     """
-    if login_session is None:
-        raise HTTPException(status_code=401, detail="Not logged in")
-
-    session_token = await db.execute(select(Session.user_id).where(Session.session_id == login_session))
-    user_id = session_token.scalar_one_or_none()
-    if user_id is None:
-        raise HTTPException(status_code=401, detail="Not logged in")
-
-    user = await db.execute(select(User).where(User.id == user_id))
-    user = user.scalar_one_or_none()
-    if user is None:
-        raise HTTPException(status_code=401, detail="Not logged in")
-
     return {
         "google_id": user.google_id,
         "email": user.email,

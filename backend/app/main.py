@@ -1,7 +1,7 @@
 from fastapi import FastAPI
 from app.routers import api
 
-
+# TODO: CORS
 app = FastAPI(
     title="Pláníček API",
     version="0.1.1",

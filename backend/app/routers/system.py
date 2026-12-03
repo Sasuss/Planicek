@@ -33,10 +33,11 @@ async def health() -> dict:
 @router.post("/logout", tags=["system"])
 async def logout(response: Response, db: AsyncSession = Depends(get_db), login_session: str | None = Cookie(default=None)):
     """
-
+     shortdescription
     :param login_session:
     :param db:
     :param response:
+    :return:
     """
 
     await db.execute(delete(Session).where(Session.session_id == login_session))
